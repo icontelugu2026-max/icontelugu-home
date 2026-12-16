@@ -8,48 +8,204 @@
   <meta property="og:title" content="Icon Telugu · ఐకాన్ తెలుగు — Launching soon" />
   <meta property="og:description" content="తెలుగు వార్తలకు కొత్త ఐకాన్" />
   <meta property="og:image" content="https://icontelugu.com/assets/icon-512.png" />
-  <meta name="theme-color" content="#0b0708" />
+  <meta name="theme-color" content="#070405" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;600;800&family=Teko:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;600;800&family=Teko:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; }
-    body { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 32px 20px;
-      font-family: "Anek Telugu", system-ui, sans-serif; color: #f4f1ee; overflow: hidden;
-      background: radial-gradient(1200px 700px at 50% -10%, #5a0c15 0%, #1a0709 45%, #0b0708 75%); }
-    .glow { position: fixed; inset: auto -20% -40% -20%; height: 70vh; pointer-events: none;
-      background: radial-gradient(closest-side, rgba(193,18,31,.35), transparent 70%); filter: blur(30px);
-      animation: breathe 6s ease-in-out infinite; }
-    @keyframes breathe { 50% { opacity: .55; transform: scale(1.05); } }
-    main { position: relative; display: grid; gap: 22px; justify-items: center; max-width: 760px; animation: rise .9s ease both; }
-    @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
-    .logo { width: min(340px, 78vw); height: auto; filter: drop-shadow(0 18px 40px rgba(0,0,0,.6)); }
-    .kicker { margin: 0; font: 600 15px/1 Teko, sans-serif; letter-spacing: .4em; text-transform: uppercase; color: #f4c430; }
-    h1 { margin: 0; font: 700 clamp(52px, 11vw, 116px)/.9 Teko, sans-serif; letter-spacing: .01em; text-transform: uppercase;
-      background: linear-gradient(180deg, #fff 30%, #f2b8bd); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .te { margin: -6px 0 0; font-size: clamp(22px, 4.6vw, 34px); font-weight: 800; color: #fff; }
-    .line { width: 140px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #c1121f, #f4c430); }
-    .tag { margin: 0; font-size: clamp(17px, 3.4vw, 22px); color: #e7d9d3; }
-    .live { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; padding: 9px 18px; border-radius: 999px;
-      border: 1px solid rgba(244,196,48,.35); background: rgba(255,255,255,.04); font-weight: 600; color: #f6e7c2; }
-    .live i { width: 9px; height: 9px; border-radius: 50%; background: #e11d2e; box-shadow: 0 0 0 0 rgba(225,29,46,.7); animation: pulse 1.6s infinite; }
-    @keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(225,29,46,0); } 100% { box-shadow: 0 0 0 0 rgba(225,29,46,0); } }
-    footer { position: fixed; bottom: 18px; left: 0; right: 0; font-size: 13px; color: #9c8a86; }
-    @media (prefers-reduced-motion: reduce) { .glow, main, .live i { animation: none; } }
+    html, body { margin: 0; height: 100%; background: #070405; }
+    body { min-height: 100svh; overflow: hidden; color: #f4f1ee; font-family: "Anek Telugu", system-ui, sans-serif; }
+
+    /* ---------- stage layers ---------- */
+    .bg { position: fixed; inset: 0; background: radial-gradient(1100px 700px at 50% 42%, #3d0710 0%, #160406 48%, #070405 80%); }
+    .beams { position: fixed; left: 50%; top: 42%; width: 240vmax; height: 240vmax; translate: -50% -50%; opacity: 0;
+      background: repeating-conic-gradient(from 0deg, rgba(255,60,70,.10) 0deg 4deg, transparent 4deg 18deg);
+      -webkit-mask: radial-gradient(closest-side, #000 0%, transparent 70%); mask: radial-gradient(closest-side, #000 0%, transparent 70%);
+      animation: beamsIn 2s 1s ease forwards, spin 90s linear infinite; }
+    @keyframes beamsIn { to { opacity: 1; } }
+    @keyframes spin { to { rotate: 360deg; } }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+    .grain { position: fixed; inset: -50%; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grain .6s steps(4) infinite; }
+    @keyframes grain { 25% { translate: -3% 2%; } 50% { translate: 2% -3%; } 75% { translate: -2% -1%; } }
+    .vignette { position: fixed; inset: 0; pointer-events: none; box-shadow: inset 0 0 220px 60px #000; }
+
+    /* opening light streak */
+    .streak { position: fixed; top: 42%; left: -60%; width: 60%; height: 3px; translate: 0 -50%;
+      background: linear-gradient(90deg, transparent, #fff 60%, #ffd56a 80%, transparent); filter: blur(1px);
+      box-shadow: 0 0 40px 12px rgba(255,80,80,.6); animation: streak .9s .15s cubic-bezier(.7,0,.2,1) forwards; }
+    @keyframes streak { to { left: 110%; } }
+    .flash { position: fixed; inset: 0; background: radial-gradient(circle at 50% 42%, rgba(255,240,220,.85), rgba(225,29,46,.3) 30%, transparent 60%);
+      opacity: 0; pointer-events: none; animation: flash 1s 1.05s ease-out; }
+    @keyframes flash { 10% { opacity: 1; } 100% { opacity: 0; } }
+
+    /* ---------- content ---------- */
+    main { position: relative; z-index: 2; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 14px;
+      padding: 40px 20px 70px; text-align: center; transform-style: preserve-3d; }
+    .lockup { display: flex; align-items: center; gap: clamp(10px, 2.4vw, 22px); }
+
+    .mark { width: clamp(92px, 17vw, 168px); overflow: visible; filter: drop-shadow(0 18px 40px rgba(0,0,0,.7)); }
+    .tri-line { fill: none; stroke: #ff4d55; stroke-width: 1.4; stroke-linejoin: round; stroke-dasharray: 190; stroke-dashoffset: 190;
+      filter: drop-shadow(0 0 4px #ff2a35); animation: draw .8s .55s ease-in-out forwards, fade .4s 1.45s forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes fade { to { opacity: 0; } }
+    .tri { opacity: 0; transform-origin: 36px 30px; animation: triIn .5s 1.05s cubic-bezier(.2,1.6,.4,1) forwards; }
+    @keyframes triIn { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
+    .tri-shine { opacity: 0; animation: shine 1.2s 1.6s ease forwards, shineLoop 5s 4s ease-in-out infinite; }
+    @keyframes shine { 0% { opacity: 0; transform: translateX(-60px); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateX(60px); } }
+    @keyframes shineLoop { 0%, 70% { opacity: 0; transform: translateX(-60px); } 80% { opacity: .8; } 100% { opacity: 0; transform: translateX(60px); } }
+    .mic { opacity: 0; transform: translateY(-40px); animation: micIn .6s 1.3s cubic-bezier(.25,1.7,.5,1) forwards; }
+    @keyframes micIn { to { opacity: 1; transform: none; } }
+    .dot { animation: glow 1.6s 2s ease-in-out infinite; }
+    @keyframes glow { 50% { fill: #fff3b0; filter: drop-shadow(0 0 3px #ffd34d); } }
+    .ring { fill: none; stroke: #f4c430; stroke-width: .8; opacity: 0; transform-origin: 31px 26px; animation: ring 2.4s ease-out infinite; }
+    .ring:nth-of-type(2) { animation-delay: 2.8s; } .ring:nth-of-type(3) { animation-delay: 3.6s; } .ring:nth-of-type(1) { animation-delay: 2s; }
+    @keyframes ring { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(2.4); } }
+
+    .word { display: grid; justify-items: start; line-height: .8; }
+    .icon { display: flex; font: 700 clamp(84px, 16vw, 168px)/.78 Teko, sans-serif; letter-spacing: .01em; }
+    .icon span { display: inline-block; opacity: 0; transform: translateY(70%) scale(1.6); filter: blur(8px);
+      background: linear-gradient(100deg, #fff 0%, #fff 40%, #ffd9a0 48%, #fff 56%, #fff 100%); background-size: 300% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: slam .55s cubic-bezier(.2,1.4,.4,1) forwards, metal 6s 3.4s linear infinite; }
+    .icon span:nth-child(1) { animation-delay: 1.55s, 3.4s; } .icon span:nth-child(2) { animation-delay: 1.68s, 3.4s; }
+    .icon span:nth-child(3) { animation-delay: 1.81s, 3.4s; } .icon span:nth-child(4) { animation-delay: 1.94s, 3.4s; }
+    @keyframes slam { to { opacity: 1; transform: none; filter: none; } }
+    @keyframes metal { from { background-position: 150% 0; } to { background-position: -150% 0; } }
+    .te-word { margin: 4px 0 0 4px; font-weight: 800; font-size: clamp(26px, 4.8vw, 48px); color: #f4c430; opacity: 0;
+      clip-path: inset(-30% 100% -30% -10%); animation: wipe .7s 2.25s cubic-bezier(.7,0,.2,1) forwards; text-shadow: 0 0 24px rgba(244,196,48,.35); }
+    @keyframes wipe { to { opacity: 1; clip-path: inset(-30% -10% -30% -10%); } }
+
+    .kicker { margin: 26px 0 0; font: 600 clamp(13px, 1.7vw, 16px)/1 Teko, sans-serif; letter-spacing: .55em; text-transform: uppercase; color: #f4c430;
+      opacity: 0; animation: up .8s 2.7s ease forwards; }
+    h1 { margin: 0; font: 700 clamp(44px, 9vw, 104px)/.88 Teko, sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+    h1 .ln { display: block; overflow: hidden; }
+    h1 .ln b { display: block; font-weight: 700; transform: translateY(105%);
+      background: linear-gradient(180deg, #fff 35%, #f3a9b0); -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: rise .9s cubic-bezier(.2,.9,.2,1) forwards; }
+    h1 .ln:nth-child(1) b { animation-delay: 2.9s; } h1 .ln:nth-child(2) b { animation-delay: 3.05s; }
+    @keyframes rise { to { transform: none; } }
+    .bar { width: 0; height: 3px; border-radius: 3px; margin-top: 10px; background: linear-gradient(90deg, #c1121f, #f4c430, #c1121f);
+      background-size: 200% 100%; box-shadow: 0 0 18px rgba(244,196,48,.5);
+      animation: bar .9s 3.35s cubic-bezier(.7,0,.2,1) forwards, metal 3s 4.3s linear infinite; }
+    @keyframes bar { to { width: min(260px, 60vw); } }
+    .tag { margin: 6px 0 0; font-weight: 800; font-size: clamp(20px, 3.8vw, 32px); color: #fff; opacity: 0; animation: up .8s 3.6s ease forwards; }
+    .soon { margin: 0; font-size: clamp(16px, 2.6vw, 20px); color: #d9c7c1; opacity: 0; animation: up .8s 3.8s ease forwards; }
+    .live { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 10px 20px; border-radius: 999px;
+      border: 1px solid rgba(244,196,48,.35); background: rgba(255,255,255,.04); backdrop-filter: blur(6px);
+      font-weight: 600; color: #f6e7c2; opacity: 0; animation: up .8s 4.05s ease forwards; }
+    .live i { width: 9px; height: 9px; border-radius: 50%; background: #e11d2e; animation: pulse 1.6s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(225,29,46,.8); } 70% { box-shadow: 0 0 0 12px rgba(225,29,46,0); } 100% { box-shadow: 0 0 0 0 rgba(225,29,46,0); } }
+    @keyframes up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    footer { position: fixed; z-index: 2; bottom: 16px; left: 0; right: 0; text-align: center; font-size: 13px; color: #8c7b77; opacity: 0; animation: up .8s 4.3s forwards; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+      .streak, .flash, .tri-line { display: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="glow"></div>
-  <main>
-    <img class="logo" src="assets/logo-lockup-dark.png" alt="Icon Telugu · ఐకాన్ తెలుగు" width="1200" height="400" />
+  <div class="bg"></div>
+  <div class="beams"></div>
+  <canvas id="fx"></canvas>
+  <div class="streak"></div>
+  <div class="flash"></div>
+
+  <main id="stage">
+    <div class="lockup" aria-label="Icon Telugu · ఐకాన్ తెలుగు">
+      <svg class="mark" viewBox="10 0 54 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3a40"/><stop offset="1" stop-color="#8b0010"/></linearGradient>
+          <linearGradient id="blk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2f37"/><stop offset="1" stop-color="#0b0c0f"/></linearGradient>
+          <radialGradient id="grille" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#f3f5f9"/><stop offset=".55" stop-color="#9aa3b2"/><stop offset="1" stop-color="#3b414d"/></radialGradient>
+          <pattern id="dots" width="2.4" height="2.4" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".5" fill="#2b303a" opacity=".55"/></pattern>
+          <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <clipPath id="triClip"><path d="M14 6.5c0-3 3.3-4.9 5.9-3.4l38 23.6c2.4 1.5 2.4 5.1 0 6.6l-38 23.6c-2.6 1.5-5.9-.4-5.9-3.4z"/></clipPath>
+        </defs>
+        <path class="tri-line" d="M14 6.5c0-3 3.3-4.9 5.9-3.4l38 23.6c2.4 1.5 2.4 5.1 0 6.6l-38 23.6c-2.6 1.5-5.9-.4-5.9-3.4z"/>
+        <g class="tri">
+          <path d="M14 6.5c0-3 3.3-4.9 5.9-3.4l38 23.6c2.4 1.5 2.4 5.1 0 6.6l-38 23.6c-2.6 1.5-5.9-.4-5.9-3.4z" fill="url(#red)"/>
+          <g clip-path="url(#triClip)"><rect class="tri-shine" x="20" y="-10" width="14" height="90" fill="url(#sh)" transform="skewX(-20)"/></g>
+        </g>
+        <circle class="ring" cx="31" cy="26" r="9"/><circle class="ring" cx="31" cy="26" r="9"/><circle class="ring" cx="31" cy="26" r="9"/>
+        <g class="mic">
+          <g transform="translate(31 31) scale(0.72)">
+            <rect x="-8" y="-22" width="16" height="30" rx="8" fill="url(#blk)"/>
+            <rect x="-5.6" y="-19.6" width="11.2" height="17" rx="5.6" fill="url(#grille)"/>
+            <rect x="-5.6" y="-19.6" width="11.2" height="17" rx="5.6" fill="url(#dots)"/>
+            <circle class="dot" cx="0" cy="2.6" r="2" fill="#f4c430"/>
+          </g>
+          <path d="M22.6 27v2.2a8.4 8.4 0 0 0 16.8 0V27M31 37.6v5" stroke="#111" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="word">
+        <div class="icon"><span>I</span><span>C</span><span>O</span><span>N</span></div>
+        <div class="te-word">తెలుగు</div>
+      </div>
+    </div>
+
     <p class="kicker">Coming soon</p>
-    <h1>We are launching soon</h1>
-    <p class="te">త్వరలో మీ ముందుకు</p>
-    <div class="line"></div>
+    <h1><span class="ln"><b>We are</b></span><span class="ln"><b>launching soon</b></span></h1>
+    <div class="bar"></div>
     <p class="tag">తెలుగు వార్తలకు కొత్త ఐకాన్</p>
+    <p class="soon">త్వరలో మీ ముందుకు</p>
     <span class="live"><i></i>Telugu news, video &amp; analysis — on the way</span>
   </main>
   <footer>© 2026 Icon Telugu · ఐకాన్ తెలుగు</footer>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+
+  <script>
+  (() => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const c = document.getElementById("fx"), x = c.getContext("2d");
+    let W, H, dpr, parts = [], burst = [], mx = 0, my = 0;
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+      c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); addEventListener("resize", size);
+
+    const ember = (y) => ({ x: Math.random() * W, y: y ?? H + 10, r: Math.random() * 1.8 + .4, vy: Math.random() * .6 + .25,
+      vx: (Math.random() - .5) * .25, a: Math.random() * .6 + .2, gold: Math.random() < .35, t: Math.random() * 6 });
+    const N = Math.round(Math.min(140, W * H / 9000));
+    for (let i = 0; i < N; i++) parts.push(ember(Math.random() * H));
+
+    // Explosion of sparks when the play button lands (1.05s)
+    setTimeout(() => {
+      const r = document.querySelector(".mark").getBoundingClientRect(), cx = r.left + r.width * .45, cy = r.top + r.height / 2;
+      for (let i = 0; i < 90; i++) { const a = Math.random() * Math.PI * 2, s = Math.random() * 7 + 2;
+        burst.push({ x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, gold: Math.random() < .5 }); }
+    }, reduce ? 0 : 1050);
+
+    addEventListener("pointermove", (e) => { mx = e.clientX / W - .5; my = e.clientY / H - .5; });
+    const stage = document.getElementById("stage");
+    let px = 0, py = 0;
+
+    const tick = () => {
+      x.clearRect(0, 0, W, H);
+      for (const p of parts) {
+        p.t += .02; p.y -= p.vy; p.x += p.vx + Math.sin(p.t) * .15;
+        if (p.y < -10) Object.assign(p, ember());
+        const fl = p.a * (.7 + .3 * Math.sin(p.t * 3));
+        x.beginPath(); x.arc(p.x + px * 30 * p.r, p.y + py * 30 * p.r, p.r, 0, 7);
+        x.fillStyle = p.gold ? `rgba(255,200,80,${fl})` : `rgba(255,70,80,${fl})`;
+        x.shadowBlur = 8; x.shadowColor = p.gold ? "#ffb400" : "#ff2030"; x.fill();
+      }
+      for (let i = burst.length - 1; i >= 0; i--) {
+        const b = burst[i]; b.x += b.vx; b.y += b.vy; b.vx *= .95; b.vy = b.vy * .95 + .08; b.life -= .016;
+        if (b.life <= 0) { burst.splice(i, 1); continue; }
+        x.beginPath(); x.moveTo(b.x, b.y); x.lineTo(b.x - b.vx * 3, b.y - b.vy * 3);
+        x.strokeStyle = b.gold ? `rgba(255,214,110,${b.life})` : `rgba(255,90,90,${b.life})`; x.lineWidth = 2; x.stroke();
+      }
+      x.shadowBlur = 0;
+      px += (mx - px) * .05; py += (my - py) * .05;
+      stage.style.transform = `perspective(1200px) rotateY(${px * 6}deg) rotateX(${-py * 6}deg)`;
+      if (!reduce) requestAnimationFrame(tick);
+    };
+    tick();
+  })();
+  </script>
 </body>
 </html>
