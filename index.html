@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="te">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Icon Telugu · ఐకాన్ తెలుగు — Launching soon</title>
+  <meta name="description" content="Icon Telugu — ప్రజల గొంతుక · వార్తలు · విశ్లేషణ. We are launching soon." />
+  <meta property="og:title" content="Icon Telugu · ఐకాన్ తెలుగు — Launching soon" />
+  <meta property="og:description" content="ప్రజల గొంతుక · వార్తలు · విశ్లేషణ" />
+  <meta property="og:image" content="https://icontelugu.com/assets/icon-512.png" />
+  <meta name="theme-color" content="#0b0708" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;600;800&family=Teko:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 32px 20px;
+      font-family: "Anek Telugu", system-ui, sans-serif; color: #f4f1ee; overflow: hidden;
+      background: radial-gradient(1200px 700px at 50% -10%, #5a0c15 0%, #1a0709 45%, #0b0708 75%); }
+    .glow { position: fixed; inset: auto -20% -40% -20%; height: 70vh; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(193,18,31,.35), transparent 70%); filter: blur(30px);
+      animation: breathe 6s ease-in-out infinite; }
+    @keyframes breathe { 50% { opacity: .55; transform: scale(1.05); } }
+    main { position: relative; display: grid; gap: 22px; justify-items: center; max-width: 760px; animation: rise .9s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+    .logo { width: min(340px, 78vw); height: auto; filter: drop-shadow(0 18px 40px rgba(0,0,0,.6)); }
+    .kicker { margin: 0; font: 600 15px/1 Teko, sans-serif; letter-spacing: .4em; text-transform: uppercase; color: #f4c430; }
+    h1 { margin: 0; font: 700 clamp(52px, 11vw, 116px)/.9 Teko, sans-serif; letter-spacing: .01em; text-transform: uppercase;
+      background: linear-gradient(180deg, #fff 30%, #f2b8bd); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .te { margin: -6px 0 0; font-size: clamp(22px, 4.6vw, 34px); font-weight: 800; color: #fff; }
+    .line { width: 140px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #c1121f, #f4c430); }
+    .tag { margin: 0; font-size: clamp(17px, 3.4vw, 22px); color: #e7d9d3; }
+    .live { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; padding: 9px 18px; border-radius: 999px;
+      border: 1px solid rgba(244,196,48,.35); background: rgba(255,255,255,.04); font-weight: 600; color: #f6e7c2; }
+    .live i { width: 9px; height: 9px; border-radius: 50%; background: #e11d2e; box-shadow: 0 0 0 0 rgba(225,29,46,.7); animation: pulse 1.6s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(225,29,46,0); } 100% { box-shadow: 0 0 0 0 rgba(225,29,46,0); } }
+    footer { position: fixed; bottom: 18px; left: 0; right: 0; font-size: 13px; color: #9c8a86; }
+    @media (prefers-reduced-motion: reduce) { .glow, main, .live i { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+  <main>
+    <img class="logo" src="assets/logo-lockup-dark.png" alt="Icon Telugu · ఐకాన్ తెలుగు" width="1200" height="400" />
+    <p class="kicker">Coming soon</p>
+    <h1>We are launching soon</h1>
+    <p class="te">త్వరలో మీ ముందుకు</p>
+    <div class="line"></div>
+    <p class="tag">ప్రజల గొంతుక · వార్తలు · విశ్లేషణ</p>
+    <span class="live"><i></i>Telugu news, video &amp; analysis — on the way</span>
+  </main>
+  <footer>© 2026 Icon Telugu · ఐకాన్ తెలుగు</footer>
+</body>
+</html>
